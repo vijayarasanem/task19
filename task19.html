@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Functions Creative Demo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+    }
+    .container {
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        border-radius: 15px;
+        width: 350px;
+        margin: auto;
+    }
+    input {
+        padding: 8px;
+        margin: 5px;
+        width: 80px;
+    }
+    button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #ff9800;
+        color: white;
+        font-weight: bold;
+    }
+    #output {
+        margin-top: 15px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🔥 MATH CALCULATOR 🔥</h1>
+
+<div class="container">
+    <input type="number" id="num1" placeholder="Num 1">
+    <input type="number" id="num2" placeholder="Num 2"><br>
+
+    <button onclick="showAdd()">Add</button>
+    <button onclick="showMultiply()">Multiply</button>
+    <button onclick="showSubtract()">Subtract</button>
+    <button onclick="showSquare()">Square (Return)</button>
+    <button onclick="checkScope()">Scope Demo</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+// 1. Normal function to add two numbers
+function add(a, b) {
+    return a + b;
+}
+
+// 2. Function expression to multiply
+const multiply = function(a, b) {
+    return a * b;
+};
+
+// 3. Arrow function to subtract
+const subtract = (a, b) => a - b;
+
+// 4. Function with parameters and return value
+function square(num) {
+    return num * num;
+}
+
+// 5. Global vs Local Scope
+let globalVar = "I am Global 🌍";
+
+function scopeExample() {
+    let localVar = "I am Local 🔒";
+    return localVar;
+}
+
+// UI Functions
+function getValues() {
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+    return { n1, n2 };
+}
+
+function showAdd() {
+    let { n1, n2 } = getValues();
+    document.getElementById("output").innerText = "Addition: " + add(n1, n2);
+}
+
+function showMultiply() {
+    let { n1, n2 } = getValues();
+    document.getElementById("output").innerText = "Multiplication: " + multiply(n1, n2);
+}
+
+function showSubtract() {
+    let { n1, n2 } = getValues();
+    document.getElementById("output").innerText = "Subtraction: " + subtract(n1, n2);
+}
+
+function showSquare() {
+    let n1 = Number(document.getElementById("num1").value);
+    document.getElementById("output").innerText = "Square: " + square(n1);
+}
+
+function checkScope() {
+    let localMessage = scopeExample();
+    document.getElementById("output").innerText = globalVar + " | " + localMessage;
+}
+</script>
+
+</body>
+</html>
